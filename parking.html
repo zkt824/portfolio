@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Reservation System - My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #666;
+        }
+
+        nav a.active {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        header {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .project-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .project-description {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .project-description p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .project-media {
+            margin-bottom: 2rem;
+        }
+
+        .images-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .image-placeholder {
+            background-color: #ddd;
+            min-height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .project-video {
+            margin-bottom: 2rem;
+        }
+
+        .video-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .video-link:hover {
+            background-color: #34495e;
+        }
+
+        .video-icon {
+            font-size: 1.2rem;
+        }
+
+        .project-links {
+            margin-bottom: 2rem;
+        }
+
+        .links-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #333;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .github-link:hover {
+            background-color: #555;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .images-grid {
+                gap: 1rem;
+            }
+
+            .image-placeholder {
+                min-height: 200px;
+            }
+
+            .project-description {
+                padding: 1.5rem;
+            }
+
+            .video-container,
+            .links-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .images-grid {
+                gap: 0.8rem;
+            }
+
+            .image-placeholder {
+                min-height: 180px;
+            }
+
+            .project-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .video-link,
+            .github-link {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/portfolio/index.html">Home</a></li>
+            <li><a href="/portfolio/chatbot.html">Project 1</a></li>
+            <li><a href="/portfolio/rag.html">Project 2</a></li>
+            <li><a href="/portfolio/football.html">Project 3</a></li>
+            <li><a href="/portfolio/parking.html" class="active">Project 4</a></li>
+            <li><a href="/portfolio/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Parking Reservation System</h1>
+        <p>Web-based Parking Slot Booking Platform</p>
+    </header>
+
+    <main>
+        <section class="project-content">
+            <div class="project-description">
+                <h2>Project Overview</h2>
+                <p>A robust web-based parking space reservation and payment system designed to streamline the urban parking experience. The platform provides a secure environment for users to book specific parking bays via interactive maps and process payments through multiple third-party integrations, while offering administrators a comprehensive suite of management tools.</p>
+                <br>
+                <h2>Key Features</h2>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8; color: #555;">
+                    <li><strong>Interactive Parking Maps:</strong> Utilizes SVG-based maps to provide real-time visual representation of parking layouts, allowing users to select and reserve specific bays</li>
+                    <li><strong>Multi-Method Payment Gateway:</strong> Integrated support for various payment options, including WeChat Pay, AlipayHK, and credit cards (MasterCard/Visa)</li>
+                    <li><strong>User Account Management:</strong> Features a secure authentication system with role-based access for general users and administrators, including profile customization and avatar uploads</li>
+                    <li><strong>Electronic Ticketing & Reservations:</strong> Automatically generates digital tickets upon successful payment and provides a personalized dashboard for users to track their booking history</li>
+                    <li><strong>Admin Management Dashboard:</strong> A dedicated interface for administrators to manage parking event details, monitor occupancy, and oversee system-wide transactions</li>
+                    <li><strong>Dynamic Search & Filtering:</strong> Provides an event dashboard that allows users to filter and search for available parking locations and scheduled events in real-time</li>
+                </ul>
+                <br>
+                <h2>Tech Stack</h2>
+                <p style="margin-top: 0.5rem;"><strong>Frontend:</strong> HTML5 | CSS3 | JavaScript | Bootstrap | <strong>Backend:</strong> Node.js | Express.js | <strong>Database:</strong> MongoDB (NoSQL)</p>
+            </div>
+
+            <div class="project-media">
+                <h2>Project Images</h2>
+                <div class="images-grid">
+                    <div class="image-placeholder">
+                        <img src="/portfolio/assets/parking1.png" alt="Parking System 1">
+                    </div>
+                    <div class="image-placeholder">
+                        <img src="/portfolio/assets/parking2.png" alt="Parking System 2">
+                    </div>
+                    <div class="image-placeholder">
+                        <img src="/portfolio/assets/parking3.png" alt="Parking System 3">
+                    </div>
+                    <div class="image-placeholder">
+                        <img src="/portfolio/assets/parking4.png" alt="Parking System 4">
+                    </div>
+                    <div class="image-placeholder">
+                        <img src="/portfolio/assets/parking5.png" alt="Parking System 5">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+        <p>Contact me at: <a href="/portfolio/contact.html">zktpoly@gmail.com</a></p>
+    </footer>
+</body>
+</html>

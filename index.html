@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #666;
+        }
+
+        nav a.active {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        header {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .projects-section {
+            margin-bottom: 3rem;
+        }
+
+        .projects-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            padding: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            background-color: #e8f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-size: 3rem;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .project-info p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/portfolio/index.html" class="active">Home</a></li>
+            <li><a href="/portfolio/chatbot.html">Project 1</a></li>
+            <li><a href="/portfolio/rag.html">Project 2</a></li>
+            <li><a href="/portfolio/football.html">Project 3</a></li>
+            <li><a href="/portfolio/parking.html">Project 4</a></li>
+            <li><a href="/portfolio/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Welcome to My Portfolio</h1>
+        <p>Showcasing my projects and achievements</p>
+    </header>
+
+    <main>
+        <section class="projects-section">
+            <h2>My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <a href="/portfolio/chatbot.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="project-image">🤖</div>
+                    <div class="project-info">
+                        <h3>PolyU EEE Academic Advising Chatbot</h3>
+                        <p>Developed an academic advising chatbot for PolyU EEE department using fine-tuning techniques to provide personalized student support.</p>
+                    </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="/portfolio/rag.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="project-image">📚</div>
+                    <div class="project-info">
+                        <h3>RAG Development</h3>
+                        <p>Built a Retrieval-Augmented Generation system to enhance LLM responses with accurate, up-to-date information from external sources.</p>
+                    </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="/portfolio/football.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="project-image">⚽</div>
+                    <div class="project-info">
+                        <h3>Football Robot System</h3>
+                        <p>Designed and implemented an autonomous football robot system using real-time object detection for competitive play.</p>
+                    </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="/portfolio/parking.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="project-image">🅿️</div>
+                    <div class="project-info">
+                        <h3>Parking Reservation System</h3>
+                        <p>Created a web-based parking reservation platform enabling users to book parking slots in advance with real-time availability.</p>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+        <p>Contact me at: <a href="/portfolio/contact.html">zktpoly@gmail.com</a></p>
+    </footer>
+</body>
+</html>

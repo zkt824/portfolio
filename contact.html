@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #666;
+        }
+
+        nav a.active {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        header {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .contact-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .info-card p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-row .label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .info-row .value {
+            color: #555;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .course-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            background-color: #f8f8f8;
+            border-radius: 5px;
+        }
+
+        .course-name {
+            color: #333;
+        }
+
+        .course-grade {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .skills-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skills-category {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .skills-content {
+            color: #555;
+        }
+
+        .experience-item {
+            margin-bottom: 0;
+        }
+
+        .experience-item p {
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-item .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .experience-list {
+            margin-left: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .experience-list li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .experience-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .project-tag {
+            background-color: #2c3e50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .info-card h2 {
+                font-size: 1.1rem;
+            }
+
+            .project-tags {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .project-tag {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/portfolio/index.html">Home</a></li>
+            <li><a href="/portfolio/chatbot.html">Project 1</a></li>
+            <li><a href="/portfolio/rag.html">Project 2</a></li>
+            <li><a href="/portfolio/football.html">Project 3</a></li>
+            <li><a href="/portfolio/parking.html">Project 4</a></li>
+            <li><a href="/portfolio/contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>ZHENG Kunteng, Timothy</h1>
+        <p>About Me</p>
+    </header>
+
+    <main>
+        <div class="contact-section">
+            <div class="info-card">
+                <h2>Personal Information</h2>
+                <p><strong>Email:</strong> <a href="mailto:zktpoly@gmail.com">zktpoly@gmail.com</a></p>
+            </div>
+
+            <div class="info-card">
+                <h2>Education</h2>
+                <p><strong>University:</strong> The Hong Kong Polytechnic University</p>
+                <p><strong>Degree:</strong> Bachelor of Science (Hons) Degree in Artificial Intelligence and Information Engineering</p>
+                <p><strong>GPA:</strong> 3.61/4.3</p>
+            </div>
+
+            <div class="info-card">
+                <h2>Project Categories</h2>
+                <div class="project-tags">
+                    <span class="project-tag">Web Development</span>
+                    <span class="project-tag">Mobile App Development</span>
+                    <span class="project-tag">LLM Development</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Relevant Courses</h2>
+                <div class="courses-grid">
+                    <div class="course-item">
+                        <span class="course-name">Deep Learning</span>
+                        <span class="course-grade">A-</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Big Data Analytics</span>
+                        <span class="course-grade">A</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">ML in Cybersecurity</span>
+                        <span class="course-grade">A</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Distributed System & Cloud Computing</span>
+                        <span class="course-grade">A+</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Database System</span>
+                        <span class="course-grade">A+</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Web Systems & Technologies</span>
+                        <span class="course-grade">A</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Data & Computer Communication</span>
+                        <span class="course-grade">A</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Computer Vision and Pattern Recognition</span>
+                        <span class="course-grade">B</span>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-name">Mobile System & Application</span>
+                        <span class="course-grade">A-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Work Experience</h2>
+                <div class="experience-item">
+                    <p><strong>HKSAR Government – Working Family and Student Financial Assistance Agency</strong></p>
+                    <p><em>Summer Intern - IT | WFSFAA - WFAO - IT</em></p>
+                    <p class="date">Jul 2025 - Aug 2025</p>
+                    <ul class="experience-list">
+                        <li>Automated routine IT operations by developing solutions for system health checks, proxy server monitoring, and network traffic reporting; implemented automated checklist filling, real-time status tracking with auto-restart, and Excel report generation to reduce manual workload and improve accuracy.</li>
+                        <li>Developed an AI procurement agent integrated with the Model Context Protocol (MCP), enabling natural language interaction to trigger automatic MCP tool calls and dynamically update procurement information in real time.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Skills</h2>
+                <ul class="skills-list">
+                    <li>
+                        <div class="skills-category">Programming</div>
+                        <div class="skills-content">Python, Java, SQL, NoSQL, Node.js, Express.js, Swift, Android, React</div>
+                    </li>
+                    <li>
+                        <div class="skills-category">Computer Skills</div>
+                        <div class="skills-content">Microsoft Offices</div>
+                    </li>
+                    <li>
+                        <div class="skills-category">Language</div>
+                        <div class="skills-content">Native in Cantonese and Mandarin, Fluent in English</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+        <p>Contact me at: <a href="mailto:zktpoly@gmail.com">zktpoly@gmail.com</a></p>
+    </footer>
+</body>
+</html>
